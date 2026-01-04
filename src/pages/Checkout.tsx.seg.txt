@@ -1,0 +1,31 @@
+          <div className="lg:col-span-2">
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                {!user && (
+                                  {user && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Loyalty Points</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      <div className="text-sm text-muted-foreground">Available: {availablePoints} pts (100 pts = €5)</div>
+                      <div>
+                        <label className="text-sm text-muted-foreground">Redeem points</label>
+                        <Input type="number" min={0} value={redeemPoints}
+                          onChange={(e)=> setRedeemPoints(Math.max(0, parseInt(e.target.value || '0', 10)))}
+                          placeholder={`Up to ${usablePoints}`} />
+                        <div className="text-xs text-muted-foreground mt-1">Discount: {formatMoney(loyaltyDiscountCents)}</div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}<Card>
+                    <CardHeader>
+                      <CardTitle>Guest Information</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <FormField
+                        control={form.control}
+                        name="guestName"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Name</FormLabel>
